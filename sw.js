@@ -1,4 +1,4 @@
-const CACHE = 'pixelforge-mobile-0.7-v1';
+const CACHE = 'pixelforge-mobile-0.8-v1';
 const ASSETS = ['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate', event => event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('pixelforge-mobile-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
